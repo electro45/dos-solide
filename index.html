@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos solide — séance 15 min</title>
+<meta name="claude:search" content="Minuteur guidé pour une séance d'environ 15 minutes de renforcement du bas du dos : planche sur genoux, bird-dog, pont fessier et gainage latéral, en circuit de 3 tours. Chaque exercice est montré par un personnage animé qui suit le rythme des répétitions, avec compte à rebours, bips et barre de progression. Ressemble à une appli de coaching sportif type minuteur d'intervalles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#14182b,#eef0f8);--soft:light-dark(#5b6178,#a6acc4);--band:light-dark(#1f2b7a,#1a2468);--acc:#ff6b3d;--card:light-dark(#f2f3f8,#171c30);--line:light-dark(#dde0ea,#2a3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 20px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--band);color:#fff;padding:20px 16px 28px}
+#top .in{max-width:760px;margin:0 auto;display:grid;gap:14px}
+#top h1{font-size:clamp(30px,7vw,46px)}
+#top p{margin:0;color:#c9cff5;max-width:60ch}
+#stage{background:#ffffff10;border-radius:22px;padding:14px;display:grid;gap:10px}
+#fig{width:100%;height:auto;display:block;aspect-ratio:300/180}
+#now{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+#name{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.1}
+#sub{color:#c9cff5;font-size:15px}
+#clock{font-size:clamp(48px,14vw,76px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#cue{min-height:24px;font-weight:600;color:#ffd2c2}
+#bar{height:10px;background:#ffffff22;border-radius:6px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--acc)}
+#meta{display:flex;justify-content:space-between;font-size:14px;color:#c9cff5;font-variant-numeric:tabular-nums}
+#ctl{display:flex;gap:10px;flex-wrap:wrap}
+#go{background:var(--acc);color:#fff;font-weight:800;flex:1 1 160px;font-size:18px}
+#ctl .s{background:#ffffff1f;color:#fff;flex:0 0 auto}
+#opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;color:#c9cff5}
+#opts button{min-height:44px;background:#ffffff14;color:#fff;padding:0 14px}
+#opts button[aria-pressed=true]{background:#fff;color:var(--band);font-weight:800}
+</style>
+<header id="top"><div class="in">
+  <h1>Dos solide, 15 minutes</h1>
+  <p>Gainage et fessiers en circuit, guidé pas à pas. Pose le téléphone au sol, lance, suis le personnage.</p>
+  <div id="stage">
+    <svg id="fig" viewBox="0 0 300 180" role="img" aria-label="Personnage qui montre l'exercice"></svg>
+    <div id="now"><div><div id="name">Prêt ?</div><div id="sub">Circuit de 4 exercices</div></div><div id="clock">0:00</div></div>
+    <div id="cue"></div>
+    <div id="bar"><i></i></div>
+    <div id="meta"><span id="round">Tour —</span><span id="left">Total —</span></div>
+    <div id="ctl">
+      <button class="s" id="prev" aria-label="Étape précédente">◀︎</button>
+      <button id="go">Lancer la séance</button>
+      <button class="s" id="next" aria-label="Étape suivante">▶︎</button>
+      <button class="s" id="snd" aria-pressed="true">Son : oui</button>
+    </div>
+    <div id="opts">Tours :<button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button></div>
+  </div>
+</div></header>
+
+<style>
+#prog{max-width:760px;margin:0 auto;padding:32px 16px 8px}
+#prog h2{font-size:clamp(24px,5vw,32px);margin-bottom:16px}
+#list{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+#list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px}
+#list svg{width:96px;height:auto;background:var(--band);border-radius:12px}
+#list h3{font-size:18px;margin-bottom:4px}
+#list b{color:var(--acc)}
+#list p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+#list li.on{outline:3px solid var(--acc)}
+</style>
+<section id="prog">
+  <h2>Le circuit, 3 tours</h2>
+  <ul id="list"></ul>
+</section>
+
+<style>
+#rules{max-width:760px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:14px}
+#rules h2{font-size:clamp(24px,5vw,32px)}
+#rules div{border-radius:18px;padding:16px 18px}
+#rules h3{font-size:18px;margin-bottom:6px}
+#rules p{margin:0}
+.ok{background:var(--card)}
+.no{background:var(--card)}
+.alert{background:var(--acc);color:#fff}
+footer{background:var(--band);color:#c9cff5;padding:18px 16px;text-align:center;font-size:14px}
+</style>
+<section id="rules">
+  <h2>Progresser sans se blesser</h2>
+  <div class="ok"><h3>Zéro douleur aiguë</h3><p>Aucun exercice ne doit provoquer de pincement ni d'irradiation dans la jambe. Si ça tire, réduis l'amplitude ou passe à l'exercice suivant (bouton ▶︎). Rythme : 3 à 4 séances par semaine.</p></div>
+  <div class="no"><h3>À éviter pour l'instant</h3><p>Relevés de buste (sit-ups), torsions brusques, soulevé de terre lourd, étirements forcés « toucher les orteils jambes tendues ».</p></div>
+  <div class="alert"><h3>Quand consulter</h3><p>Douleur qui descend dans la fesse ou la jambe, fourmillements, engourdissements, ou pas d'amélioration après 2 semaines de pratique douce : vois un médecin ou un kiné avant de continuer.</p></div>
+</section>
+<footer>Programme inspiré du « Big 3 » de McGill. Ne remplace pas un avis médical.</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+// ---------- poses (viewBox 300x180, sol y=160) ----------
+const P=(o)=>o;
+const STAND=P({head:[150,38],sh:[150,58],hip:[150,108],eN:[141,82],hN:[137,106],eF:[159,82],hF:[163,106],kN:[145,134],fN:[143,158],kF:[155,134],fF:[157,158]});
+const STAND2=P({...STAND,head:[150,35],sh:[150,55],eN:[141,80],eF:[159,80]});
+const PL0=P({head:[252,104],sh:[228,114],eN:[228,156],hN:[262,156],eF:[231,156],hF:[265,156],hip:[160,138],kN:[108,156],fN:[76,138],kF:[111,156],fF:[79,138]});
+const PL1=P({...PL0,head:[252,102],sh:[228,112],hip:[160,136]});
+const BDN=P({head:[228,98],sh:[205,108],hip:[125,108],eN:[205,132],hN:[205,157],eF:[209,132],hF:[209,157],kN:[125,157],fN:[82,157],kF:[129,157],fF:[86,157]});
+const BDA=P({...BDN,eN:[233,104],hN:[262,100],kF:[92,106],fF:[55,104]});
+const BDB=P({...BDN,eF:[233,104],hF:[262,100],kN:[92,106],fN:[55,104]});
+const BRD=P({head:[48,147],sh:[74,152],hip:[148,152],eN:[104,157],hN:[134,157],eF:[106,157],hF:[136,157],kN:[190,108],fN:[214,157],kF:[193,108],fF:[217,157]});
+const BRU=P({...BRD,hip:[145,124],kN:[196,100],kF:[199,100]});
+const SP0=P({head:[236,128],sh:[212,141],eN:[212,158],hN:[246,158],eF:[182,146],hF:[156,152],hip:[150,155],kN:[94,157],fN:[70,144],kF:[96,153],fF:[74,139]});
+const SP1=P({...SP0,head:[236,110],sh:[212,122],hip:[150,140],eF:[212,96],hF:[212,68]});
+const SP2=P({...SP1,hip:[150,139],eF:[212,95],hF:[212,67]});
+
+const ease=t=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,t)));
+const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];return o};
+const breathe=(a,b,t)=>mix(a,b,.5-.5*Math.cos(2*Math.PI*t/4));
+
+// ---------- exercices ----------
+const EX={
+ plank:{name:'Planche sur genoux',short:'30 à 45 s',spot:'core',dur:45,
+  how:'Avant-bras et genoux au sol, abdos et fessiers serrés, dos plat sans creuser.',
+  pose:t=>breathe(PL0,PL1,t),cue:()=> 'Dos plat, serre les abdos'},
+ bird:{name:'Bird-dog',short:'8 répétitions par côté, lentes',spot:'back',dur:80,
+  how:'À quatre pattes, tends un bras et la jambe opposée, garde 3 s sans cambrer ni basculer le bassin.',
+  pose:t=>{const p=(t%10)/10;
+   if(p<.1)return mix(BDN,BDA,ease(p/.1));if(p<.4)return BDA;if(p<.5)return mix(BDA,BDN,ease((p-.4)/.1));
+   if(p<.6)return mix(BDN,BDB,ease((p-.5)/.1));if(p<.9)return BDB;return mix(BDB,BDN,ease((p-.9)/.1))},
+  cue:t=>{const p=(t%10)/10,n=Math.min(8,Math.floor(t/10)+1);return (p<.5?'Bras droit + jambe gauche':'Bras gauche + jambe droite')+` · ${n}/8`}},
+ bridge:{name:'Pont fessier',short:'12 à 15 répétitions',spot:'glute',dur:60,
+  how:'Sur le dos, pousse dans les talons, aligne genoux, hanches, épaules. Serre 2 s en haut, redescends doucement.',
+  pose:t=>{const p=(t%4)/4;if(p<.25)return mix(BRD,BRU,ease(p/.25));if(p<.75)return BRU;return mix(BRU,BRD,ease((p-.75)/.25))},
+  cue:t=>{const p=(t%4)/4,n=Math.min(15,Math.floor(t/4)+1);return (p<.25?'Monte':p<.75?'Serre les fessiers':'Redescends doucement')+` · ${n}/15`}},
+ sideL:{name:'Gainage latéral — côté gauche',short:'20 à 30 s par côté',spot:'side',dur:30,
+  how:'Sur le côté, avant-bras et genoux pliés à 90°, décolle les hanches pour aligner buste et cuisses.',
+  pose:t=>t<2?mix(SP0,SP1,ease(t/2)):breathe(SP1,SP2,t),cue:()=> 'Coude sous l\'épaule, genoux-hanches-épaules alignés'},
+ sideR:{name:'Gainage latéral — côté droit',short:'',spot:'side',dur:30,how:'',flip:true,
+  pose:t=>t<2?mix(SP0,SP1,ease(t/2)):breathe(SP1,SP2,t),cue:()=> 'Coude sous l\'épaule, genoux-hanches-épaules alignés'},
+ rest:{name:'Récupération',spot:null,dur:30,pose:t=>breathe(STAND,STAND2,t),cue:()=> 'Respire, secoue les jambes'},
+ prep:{name:'Mets-toi en place',spot:null,dur:10,pose:t=>breathe(STAND,STAND2,t),cue:()=> 'Prochain : planche sur genoux'}
+};
+const ORDER=['plank','bird','bridge','sideL','sideR'];
+
+// ---------- dessin ----------
+function figure(svg,pose,spot,glow,flip){
+ const L=(a,b,w,c)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const pl=(ks,c,w)=>ks.slice(1).map((k,i)=>L(pose[ks[i]],pose[k],w,c)).join('');
+ const far='#8d97d6',near='#ffffff',w=9;
+ let s=`<line x1="10" y1="162" x2="290" y2="162" stroke="#ffffff40" stroke-width="3" stroke-linecap="round"/>`;
+ if(spot){const at={core:mix({a:pose.sh},{a:pose.hip},.55).a,back:mix({a:pose.sh},{a:pose.hip},.8).a,glute:pose.hip,side:pose.hip}[spot];
+  s+=`<circle cx="${at[0]}" cy="${at[1]}" r="20" fill="#ff6b3d" opacity="${(.25+.35*glow).toFixed(2)}"/>`}
+ s+=pl(['sh','eF','hF'],far,w)+pl(['hip','kF','fF'],far,w);
+ s+=L(pose.sh,pose.hip,w+3,near)+L(pose.sh,pose.head,w,near);
+ s+=pl(['hip','kN','fN'],near,w)+pl(['sh','eN','hN'],near,w);
+ s+=`<circle cx="${pose.head[0]}" cy="${pose.head[1]}" r="12" fill="#ffffff"/>`;
+ if(spot==='side'&&pose.hip[1]<146){const a=pose.kN,b=pose.head;
+  s+=`<line x1="${a[0]-14}" y1="${a[1]+4}" x2="${b[0]+16}" y2="${b[1]-5}" stroke="#ff6b3d" stroke-width="2.5" stroke-dasharray="6 6"/>`}
+ if(flip)s=`<g transform="translate(300 0) scale(-1 1)">${s}</g>`;
+ svg.innerHTML=s;
+}
+
+// ---------- liste ----------
+const list=document.getElementById('list');
+const cards=['plank','bird','bridge','sideL'];
+list.innerHTML=cards.map((k,i)=>`<li data-k="${k}"><svg viewBox="0 0 300 180"></svg><div><h3>${i+1}. ${k==='sideL'?'Gainage latéral sur genoux':EX[k].name}</h3><b>${EX[k].short}</b><p>${EX[k].how}</p></div></li>`).join('');
+const minis=[...list.querySelectorAll('li')];
+
+// ---------- programme ----------
+let rounds=3,steps=[],total=0;
+function build(){
+ steps=[{k:'prep',r:1}];
+ for(let r=1;r<=rounds;r++){
+  ORDER.forEach((k,i)=>{
+   if(i>0)steps.push({k:'trans',r,next:k});
+   steps.push({k,r});
+  });
+  if(r<rounds)steps.push({k:'rest',r,next:'plank'});
+ }
+ steps.forEach(s=>s.d=s.k==='trans'?10:EX[s.k].dur);
+ total=steps.reduce((a,s)=>a+s.d,0);
+}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+// ---------- état ----------
+const $=id=>document.getElementById(id);
+const fig=$('fig'),go=$('go');
+let idx=0,tIn=0,running=false,started=false,last=0,sound=true,lastBeep=-1,lock=null,actx=null;
+try{const r=+localStorage.getItem('dos-rounds');if(r>=1&&r<=3)rounds=r}catch(e){}
+build();
+
+function beep(f=880,d=.12){
+ if(!sound)return;
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+  o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}
+}
+async function wake(on){
+ try{if(on&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}
+  if(!on&&lock){await lock.release();lock=null}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)wake(true)});
+
+function stepInfo(s){
+ if(s.k==='trans'){const n=EX[s.next];return{name:'Prochain : '+n.name.replace(/ — .*/,''),sub:s.next==='sideR'?'Change de côté':'Mets-toi en position',ex:n,t:0,preview:true}}
+ return{name:EX[s.k].name,sub:EX[s.k].how||'',ex:EX[s.k]};
+}
+
+function render(){
+ const s=steps[idx],info=stepInfo(s),rem=s.d-tIn;
+ const done=steps.slice(0,idx).reduce((a,x)=>a+x.d,0)+tIn;
+ $('name').textContent=started?info.name:'Prêt ?';
+ $('sub').textContent=started?info.sub:`${rounds} tour${rounds>1?'s':''} · 4 exercices · ${fmt(total)}`;
+ $('clock').textContent=started?fmt(rem):fmt(total);
+ $('cue').textContent=started?(info.preview?`Départ dans ${Math.ceil(rem)} s`:info.ex.cue(tIn)):'Bips à 3, 2, 1 avant chaque exercice';
+ $('bar').firstElementChild.style.width=(100*done/total).toFixed(2)+'%';
+ $('round').textContent=started?`Tour ${s.r}/${rounds}`:`${rounds} tour${rounds>1?'s':''}`;
+ $('left').textContent='Reste '+fmt(total-done);
+ const t=info.preview?(tIn%4):tIn;
+ const pose=started?(info.preview?info.ex.pose(info.ex===EX.bird?0:0):info.ex.pose(t)):EX.plank.pose(performance.now()/1000);
+ figure(fig,pose,started&&!info.preview?info.ex.spot:(started?null:'core'),.5+.5*Math.sin(performance.now()/300),started&&info.ex.flip);
+ const key=s.k==='trans'?s.next:s.k;
+ minis.forEach(li=>li.classList.toggle('on',started&&(li.dataset.k===key||(li.dataset.k==='sideL'&&key==='sideR'))));
+ go.textContent=!started?'Lancer la séance':running?'Pause':'Reprendre';
+}
+
+function advance(dir){
+ idx=Math.max(0,Math.min(steps.length-1,idx+dir));tIn=0;lastBeep=-1;
+}
+function tick(now){
+ const dt=last?(now-last)/1000:0;last=now;
+ if(running){
+  tIn+=dt;const s=steps[idx],rem=s.d-tIn,c=Math.ceil(rem);
+  if(c<=3&&c>=1&&c!==lastBeep){lastBeep=c;beep(660)}
+  if(rem<=0){
+   if(idx>=steps.length-1){running=false;started=false;idx=0;tIn=0;beep(988,.4);wake(false);
+    render();$('name').textContent='Séance terminée';$('sub').textContent='Bravo. Prochaine séance dans 1 ou 2 jours.';$('clock').textContent='✓';requestAnimationFrame(tick);return}
+   advance(1);beep(1175,.25);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+  }
+ }
+ render();
+ // mini animations
+ const tt=now/1000;
+ minis.forEach(li=>{const e=EX[li.dataset.k];figure(li.firstElementChild,e.pose(tt%(e===EX.bird?10:li.dataset.k==='sideL'?6:4)),e.spot,.5+.5*Math.sin(now/300))});
+ requestAnimationFrame(tick);
+}
+
+go.addEventListener('click',()=>{
+ beep(0.001,.01);
+ if(!started){started=true;running=true;idx=0;tIn=0;lastBeep=-1;wake(true)}
+ else{running=!running;wake(running)}
+});
+$('next').addEventListener('click',()=>{if(started){advance(1)}});
+$('prev').addEventListener('click',()=>{if(started){tIn>2?(tIn=0):advance(-1)}});
+$('snd').addEventListener('click',e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.textContent='Son : '+(sound?'oui':'non')});
+const rb=[...document.querySelectorAll('#opts button')];
+const markR=()=>rb.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rounds));
+rb.forEach(b=>b.addEventListener('click',()=>{if(started)return;rounds=+b.dataset.r;try{localStorage.setItem('dos-rounds',rounds)}catch(e){}build();markR()}));
+markR();
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();go.click()}});
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
